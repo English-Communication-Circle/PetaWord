@@ -1,0 +1,24 @@
+{
+  "name": "english-word-explainer-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/English-Communication-Circle/english-word-explainer-bot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/English-Communication-Circle/english-word-explainer-bot/issues"
+  },
+  "homepage": "https://github.com/English-Communication-Circle/english-word-explainer-bot#readme",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
