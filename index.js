@@ -1,3 +1,5 @@
+require('dotenv/config');
+
 const { Client, GatewayIntentBits, EmbedBuilder } = require('discord.js');
 const { ElevenLabsClient } = require('@elevenlabs/elevenlabs-js');
 
