@@ -1,5 +1,5 @@
 {
-  "name": "english-word-explainer-bot",
+  "name": "petaword",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,16 +8,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/English-Communication-Circle/english-word-explainer-bot.git"
+    "url": "git+https://github.com/English-Communication-Circle/PetaWord.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/English-Communication-Circle/english-word-explainer-bot/issues"
+    "url": "https://github.com/English-Communication-Circle/PetaWord/issues"
   },
-  "homepage": "https://github.com/English-Communication-Circle/english-word-explainer-bot#readme",
+  "homepage": "https://github.com/English-Communication-Circle/PetaWord#readme",
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.80.0",
     "discord.js": "^14.28.1",

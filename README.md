@@ -1,4 +1,4 @@
-# English Word Explainer Bot
+# PetaWord
 
 A Discord bot for learning English vocabulary through clear explanations and educational illustrations. Send it an English or Japanese word or phrase, and it replies with an English explanation and, when image generation succeeds, an illustration.
 
