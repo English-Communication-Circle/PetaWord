@@ -13,9 +13,9 @@ A Discord bot for learning English vocabulary through clear explanations and edu
 
 1. The bot ignores messages from other bots and empty messages.
 2. Messages starting with `!` are treated as commands. Other messages are handled as vocabulary to explain.
-3. Gemini generates the English explanation.
-4. In parallel, the bot prepares an illustration with ElevenLabs. If the input contains Japanese, Gemini first translates it into English for the image prompt.
-5. The bot replies with the explanation and attaches the illustration if it was generated successfully. If image generation fails, the explanation is still sent with an error notice. If explanation generation fails, the bot reports an error instead.
+3. Gemini generates the English explanation, including meaning, nuance or usage, and an example sentence.
+4. The bot sends the explanation as soon as it is ready, without waiting for image generation.
+5. In parallel, the bot prepares an illustration with ElevenLabs. If the input contains Japanese, Gemini first translates it into English for the image prompt. The illustration is sent as a separate message when ready; if image generation fails, the bot sends an error notice. If explanation generation fails, the bot reports an error instead.
 
 The current code uses Gemini's `gemini-3.5-flash-lite` model for text and the `gemini-3.1-flash-lite-image` model through ElevenLabs for images.
 

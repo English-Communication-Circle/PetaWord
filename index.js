@@ -167,27 +167,16 @@ client.on('messageCreate', async (message) => {
     }
 
     try {
-        const [explanationResult, imageResult] = await Promise.allSettled([
-            generateExplanation(content),
-            generateWordImage(content),
-        ]);
-
-        if (explanationResult.status === 'rejected') {
-            throw explanationResult.reason;
-        }
-
-        const chunks = splitDiscordMessage(explanationResult.value);
-        const reply = {
+        const imageResultPromise = generateWordImage(content).then(
+            (image) => ({ status: 'fulfilled', image }),
+            (error) => ({ status: 'rejected', error }),
+        );
+        const explanation = await generateExplanation(content);
+        const chunks = splitDiscordMessage(explanation);
+        await message.reply({
             content: chunks[0],
             allowedMentions: { parse: [] },
-        };
-        if (imageResult.status === 'fulfilled') {
-            reply.files = [{ attachment: imageResult.value, name: 'word-illustration.png' }];
-        } else {
-            console.error('Failed to generate an illustration:', imageResult.reason);
-        }
-
-        await message.reply(reply);
+        });
 
         for (const chunk of chunks.slice(1)) {
             await message.channel.send({
@@ -196,7 +185,13 @@ client.on('messageCreate', async (message) => {
             });
         }
 
-        if (imageResult.status === 'rejected') {
+        const imageResult = await imageResultPromise;
+        if (imageResult.status === 'fulfilled') {
+            await message.channel.send({
+                files: [{ attachment: imageResult.image, name: 'word-illustration.png' }],
+            });
+        } else {
+            console.error('Failed to generate an illustration:', imageResult.error);
             await message.channel.send({
                 content: '画像を生成できませんでした。日本語の英訳にはGEMINI_API_KEY、画像生成にはELEVENLABS_API_KEY、利用プラン、API権限、利用枠を確認してください。',
                 allowedMentions: { parse: [] },
